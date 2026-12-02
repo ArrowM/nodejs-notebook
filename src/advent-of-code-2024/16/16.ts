@@ -1,4 +1,4 @@
-import { delay, measureExecutionTime } from "../../util/exec.util.ts";
+import { delay, measureExecutionTime } from "../../util/exec.util";
 import {
 	addPoints,
 	atPoint,
@@ -8,8 +8,8 @@ import {
 	type Point,
 	pointsEqual,
 	subtractPoints,
-} from "../../util/math.util.ts";
-import { Color, matrixToString } from "../../util/string.utils.ts";
+} from "../../util/math.util";
+import { Color, matrixToString } from "../../util/string.util";
 import { input16 } from "./16-input.ts";
 
 const DEBUG = false;

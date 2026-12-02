@@ -8,7 +8,7 @@ const list2 = input01.map((item) => item[1]);
 list1.sort();
 list2.sort();
 
-let result1 = 0;
+let result1 = 1;
 
 list1.forEach((val, i) => result1 += Math.abs(val - list2[i]));
 

@@ -1,7 +1,7 @@
-import { measureExecutionTime } from "../../util/exec.util.ts";
+import { measureExecutionTime } from "../../util/exec.util";
 import { input17 } from "./17-input.ts";
 
-let input = input17;
+const input = input17;
 
 interface State {
 	a: number,
@@ -45,7 +45,7 @@ const ops = [
 	// 2  -  bst (modulo to b)
 	(state: State, operand: number) => state.b = combo(state, operand) & 7,
 	// 3  -  jnz (conditional jump)
-	(state: State, operand: number) => state.a === 0 ? null : state.instrPointer = (operand - 2),
+	(state: State, operand: number) => state.a === 0 ? null : state.instrPointer = operand - 2,
 	// 4  -  bxc (bitwise XOR to b)
 	(state: State, operand: number) => state.b ^= state.c,
 	// 5  -  out (modulo to out)
@@ -57,7 +57,7 @@ const ops = [
 ];
 
 function getInitialState(): State {
-	let nums = input.match(/\d+/g).map(n => Number(n));
+	const nums = input.match(/\d+/g).map(n => Number(n));
 	return {
 		a: nums[0],
 		b: nums[1],
@@ -109,14 +109,14 @@ function solve2() {
 				else if (instructions[i + 1] === 5) o = b;
 				else if (instructions[i + 1] === 6) o = c;
 
-				if (instructions[i] === 0) a >>= o;
-				else if (instructions[i] === 1) b ^= BigInt(instructions[i + 1]);
-				else if (instructions[i] === 2) b = o & 7n;
-				else if (instructions[i] === 3) i = a !== 0n ? instructions[i + 1] - 2 : i;
-				else if (instructions[i] === 4) b ^= c;
+				if (instructions[i] === 0) {a >>= o;}
+				else if (instructions[i] === 1) {b ^= BigInt(instructions[i + 1]);}
+				else if (instructions[i] === 2) {b = o & 7n;}
+				else if (instructions[i] === 3) {i = a !== 0n ? instructions[i + 1] - 2 : i;}
+				else if (instructions[i] === 4) {b ^= c;}
 				else if (instructions[i] === 5) { w = o & 7n; break; }
-				else if (instructions[i] === 6) b = a >> o;
-				else if (instructions[i] === 7) c = a >> o;
+				else if (instructions[i] === 6) {b = a >> o;}
+				else if (instructions[i] === 7) {c = a >> o;}
 
 				i += 2;
 			}
@@ -155,7 +155,7 @@ function other() {
 measureExecutionTime(solve2);
 // measureExecutionTime(other);
 
-let nums = [
+const nums = [
 	410715035, // 2,4,1,7,7,5,1,7,0,3   0b 11 000 011 110 110 000 001 110 011 011
 	410719131, // 2,4,1,7,7,5,1,7,0,3   0b 11 000 011 110 110 001 001 110 011 011
 	410723227, // 2,4,1,7,7,5,1,7,0,3   0b 11 000 011 110 110 010 001 110 011 011

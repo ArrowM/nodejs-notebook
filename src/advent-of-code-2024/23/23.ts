@@ -1,18 +1,18 @@
-import { measureExecutionTime } from "../../util/exec.util.ts";
+import { measureExecutionTime } from "../../util/exec.util";
 import { input23Ex } from "./23-input.ts";
 
-let input = input23Ex;
+const input = input23Ex;
 
 function solve1() {
-	let conns = input.split("\n").map(line => line.split("-"));
+	const conns = input.split("\n").map(line => line.split("-"));
 
-	let map = new Map<string, string[]>();
+	const map = new Map<string, string[]>();
 	conns.forEach(([pc1, pc2]) => {
 		map.set(pc1, [...map.get(pc1) ?? [], pc2]);
 		map.set(pc2, [...map.get(pc2) ?? [], pc1]);
 	});
 
-	let part1 = new Set<string>();
+	const part1 = new Set<string>();
 	map.entries().filter(([firstPc]) => firstPc.startsWith("t")).forEach(([firstPc, secondPcs]) => {
 		secondPcs.forEach((secondPc) => {
 			const thirdPcs = map.get(secondPc);
@@ -48,14 +48,15 @@ function solve1() {
 		});
 		if (!members.length || connsWoutPc.some(c => c.includes(updatedMembers[0]))) {
 			connsWithPc.forEach(connWithPc => {
-					const nextPc = connWithPc.find((p) => p !== pc);
-					if (nextPc === updatedMembers[0]) {
-						if (str.length > biggestParty.length) {
-							biggestParty = str;
-						}
-					} else {
-						partySearch(nextPc, updatedMembers, members.length ? connsWoutPc : conns);
+				const nextPc = connWithPc.find((p) => p !== pc);
+				if (nextPc === updatedMembers[0]) {
+					if (str.length > biggestParty.length) {
+						biggestParty = str;
 					}
+				}
+				else {
+					partySearch(nextPc, updatedMembers, members.length ? connsWoutPc : conns);
+				}
 			});
 		}
 	}

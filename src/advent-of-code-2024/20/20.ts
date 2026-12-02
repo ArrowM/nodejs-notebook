@@ -1,9 +1,9 @@
-import { measureExecutionTime } from "../../util/exec.util.ts";
+import { measureExecutionTime } from "../../util/exec.util";
+import { addPoints, atPoint, findPoint, getAdjacentPoints, setPoint } from "../../util/math.util";
 import { input20 } from "./20-input.ts";
-import { addPoints, atPoint, findPoint, getAdjacentPoints, setPoint } from "../../util/math.util.ts";
 
 
-let input = input20;
+const input = input20;
 const CHEAT_LENGTH_THRESHOLD = 100;
 
 // let input = input20Ex;

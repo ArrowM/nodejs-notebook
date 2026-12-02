@@ -1,8 +1,8 @@
-import { measureExecutionTime } from "../../util/exec.util.ts";
+import { measureExecutionTime } from "../../util/exec.util";
 import { input19 } from "./19-input.ts";
 
 // let input = input19Ex1;
-let input = input19;
+const input = input19;
 
 /** Part 1 **/
 
@@ -17,7 +17,7 @@ function solve() {
 				0
 			));
 		}
-		return cache.get(pattern)!;
+		return cache.get(pattern);
 	}
 
 	const numPatternCompositions = patterns.reduce((total, pattern) => total + countComposite(pattern), 0);

@@ -19,18 +19,18 @@ export function matrixToString(matrix: any[][], opts?: PrintOptions) {
 	return matrix.map(row => row.map(item => {
 		let itemString = replaceEmpty(item).toString().padEnd(longestItem);
 
-		const highlightColor = opts?.colors.find(({ strings }) => strings.includes(itemString))?.color;
+		const highlightColor = opts?.colors?.find(({ strings }) => strings.includes(itemString))?.color;
 		if (highlightColor) {
 			itemString = highlightColor.replace("%s", itemString);
 		}
 
 		return itemString;
-	}).join(" ")).join("\n");
+	}).join("")).join("\n");
 }
 
 export function getPermutations(str: string): string[] {
 	if (str.length <= 1) return [str];
-	return str.split('').flatMap((char, i) =>
+	return str.split("").flatMap((char, i) =>
 		getPermutations(str.slice(0, i) + str.slice(i + 1)).map(perm => char + perm)
 	);
 }

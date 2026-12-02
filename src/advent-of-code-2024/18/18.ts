@@ -1,10 +1,10 @@
-import { delay, measureExecutionTime } from "../../util/exec.util.ts";
-import { getAdjacentPoints, pointsEqual } from "../../util/math.util.ts";
-import { SortedList } from "../../util/sorted-list.utils.ts";
-import { Color, printMatrix } from "../../util/string.utils.ts";
+import { delay, measureExecutionTime } from "../../util/exec.util";
+import { getAdjacentPoints, pointsEqual } from "../../util/math.util";
+import { SortedList } from "../../util/sorted-list.util";
+import { Color, printMatrix } from "../../util/string.util";
 import { input18 } from "./18-input.ts";
 
-let input = input18;
+const input = input18;
 const GRID_SIZE = 71;
 
 // let input = input18Ex1;
@@ -21,7 +21,7 @@ interface Point {
 
 const wallCoords = [...input.matchAll(/(\d+),(\d+)/g)];
 
-async function solve1({BYTES_DROPPED, log}) {
+async function solve1({ BYTES_DROPPED, log }) {
 	const walls = Array.from({ length: GRID_SIZE }, () => Array.from({ length: GRID_SIZE }, () => false));
 	wallCoords.slice(0, BYTES_DROPPED).forEach(([_, x, y]) => walls[+y][+x] = true);
 
@@ -53,19 +53,22 @@ async function solve1({BYTES_DROPPED, log}) {
 	}
 
 	function printSolution() {
-		const solutionMatrix = Array.from({ length: GRID_SIZE }, () => Array.from({ length: GRID_SIZE }, () => "_"));
+		const wallChar = "██";
+		const trailTraveledChar = "oo";
+
+		const solutionMatrix = Array.from({ length: GRID_SIZE }, () => Array.from({ length: GRID_SIZE }, () => " "));
 		walls.forEach((row, y) => row.forEach((cell, x) => {
-			if (cell) solutionMatrix[y][x] = "#";
+			if (cell) solutionMatrix[y][x] = wallChar;
 		}));
 		exploredPoints.forEach((row, y) => row.forEach((cell, x) => {
-			if (cell) solutionMatrix[y][x] = ".";
+			if (cell) solutionMatrix[y][x] = trailTraveledChar;
 		}));
 		console.clear();
 		// printMatrix(solutionMatrix);
 		printMatrix(solutionMatrix, {
 			colors: [
-				{ color: Color.DarkRed, strings: ["#"] },
-				{ color: Color.Cyan, strings: ["."] },
+				{ color: Color.DarkRed, strings: [wallChar] },
+				{ color: Color.Cyan, strings: [trailTraveledChar] },
 			],
 		});
 	}
@@ -99,14 +102,14 @@ async function solve1({BYTES_DROPPED, log}) {
 
 /** Part 2 **/
 
-async function solve2({log}) {
+async function solve2({ log }) {
 	for (let i = (GRID_SIZE * 2) - 1; i < Math.pow(GRID_SIZE, 2); i++) {
-		const cost = await solve1({log: false, BYTES_DROPPED: i});
-		console.log("bytes dropped", i, "cost", cost)
+		const cost = await solve1({ log: false, BYTES_DROPPED: i });
+		console.log("bytes dropped", i, "cost", cost);
 
 		if (cost === -1) {
-			await solve1({log: true, BYTES_DROPPED: i - 1});
-			console.log("first byte to block exit:")
+			await solve1({ log: true, BYTES_DROPPED: i - 1 });
+			console.log("first byte to block exit:");
 			return wallCoords[i - 1][0];
 		}
 	}
@@ -115,4 +118,4 @@ async function solve2({log}) {
 /** Solver **/
 
 // await measureExecutionTime(solve1, {BYTES_DROPPED: 1024, log: true});
-await measureExecutionTime(solve2, {log: true});
+await measureExecutionTime(solve2, { log: true });

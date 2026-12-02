@@ -1,6 +1,6 @@
-import { measureExecutionTime } from "../../util/exec.util.ts";
-import { sum } from "../../util/math.util.ts";
-import { input03 } from "./03-input.ts";
+import { measureExecutionTime } from "../../util/exec.util";
+import { sum } from "../../util/math.util";
+import { input03 } from "./03-input";
 
 const input = input03;
 

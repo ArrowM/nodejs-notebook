@@ -1,4 +1,4 @@
-import { measureExecutionTime } from "../../util/exec.util.ts";
+import { measureExecutionTime } from "../../util/exec.util";
 
 let input;
 

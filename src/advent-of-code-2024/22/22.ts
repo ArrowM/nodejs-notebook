@@ -1,10 +1,10 @@
-import { measureExecutionTime } from "../../util/exec.util.ts";
+import { measureExecutionTime } from "../../util/exec.util";
 import { input22 } from "./22-input.ts";
 
-let input = input22;
+const input = input22;
 
 function solve(iter = 2000) {
-	let nums = input.split("\n").map(BigInt);
+	const nums = input.split("\n").map(BigInt);
 	const globalSeqToPrice = new Map<string, number>();
 	let part1 = 0n;
 
@@ -21,7 +21,7 @@ function solve(iter = 2000) {
 			const price = Number(num % 10n);
 			deltas[i] = price - prevPrice;
 			if (i >= 4) {
-				let seq = deltas.slice(i - 4, i).join();
+				const seq = deltas.slice(i - 4, i).join();
 				if (!localSeqToPrice.has(seq)) {
 					localSeqToPrice.set(seq, prevPrice);
 					// console.log(seq, prevPrice);

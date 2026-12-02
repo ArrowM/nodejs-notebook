@@ -1,4 +1,4 @@
-import { measureExecutionTime } from "../../util/exec.util.ts";
+import { measureExecutionTime } from "../../util/exec.util";
 import { input05 } from "./05-input.ts";
 
 const input = input05.split("\n");
@@ -51,8 +51,8 @@ function compareNum(a: number, b: number) {
 
 function solve2() {
 	// sum middle numbers of originally invalid updates after they have been corrected
-	const invalidUpdates = updates.filter(update => !isValidUpdate(update));
-	return invalidUpdates
+	return updates
+		.filter(update => !isValidUpdate(update))
 		.map(update => update.sort((a, b) => compareNum(a, b)))
 		.reduce((total, update) => total + update[Math.floor(update.length / 2)], 0);
 }

@@ -1,5 +1,5 @@
-import { measureExecutionTime } from "../../util/exec.util.ts";
-import { input04 } from "./04-input.ts";
+import { measureExecutionTime } from "../../util/exec.util";
+import { input04 } from "./04-input";
 
 const input = input04.split("\n");
 

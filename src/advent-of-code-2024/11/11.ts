@@ -1,4 +1,4 @@
-import { measureExecutionTime } from "../../util/exec.util.ts";
+import { measureExecutionTime } from "../../util/exec.util";
 import { input11 } from "./11-input.ts";
 
 const input = input11;

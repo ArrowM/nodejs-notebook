@@ -1,5 +1,5 @@
-import { measureExecutionTime } from "../../util/exec.util.ts";
-import { printMatrix } from "../../util/string.utils.ts";
+import { measureExecutionTime } from "../../util/exec.util";
+import { printMatrix } from "../../util/string.util";
 import { input14 } from "./14-input.ts";
 
 const input = input14;

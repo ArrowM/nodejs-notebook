@@ -1,6 +1,6 @@
-import { measureExecutionTime } from "../../util/exec.util.ts";
-import type { Point } from "../../util/math.util.ts";
-import { printMatrix } from "../../util/string.utils.ts";
+import { measureExecutionTime } from "../../util/exec.util";
+import type { Point } from "../../util/math.util";
+import { printMatrix } from "../../util/string.util";
 import { input12Ex } from "./12-input.ts";
 
 const DEBUG = true;

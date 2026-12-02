@@ -1,6 +1,6 @@
-import { delay, measureExecutionTime } from "../../util/exec.util.ts";
-import { addPoints, charToDir, type Point, pointsEqual } from "../../util/math.util.ts";
-import { printMatrix } from "../../util/string.utils.ts";
+import { delay, measureExecutionTime } from "../../util/exec.util";
+import { addPoints, charToDir, type Point, pointsEqual } from "../../util/math.util";
+import { printMatrix } from "../../util/string.util";
 import { input15 } from "./15-input.ts";
 
 const DEBUG = true;

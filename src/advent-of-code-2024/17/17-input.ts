@@ -20,7 +20,6 @@ export const input17 =
 	"Program: 2,4,1,7,7,5,1,7,0,3,4,1,5,5,3,0";
 
 
-
 // solution ends in
 // 001110011011
 // 001110011101

@@ -1,8 +1,8 @@
-import { measureExecutionTime } from "../../util/exec.util.ts";
+import { measureExecutionTime } from "../../util/exec.util";
+import { keyBy } from "../../util/obj.util";
 import { input24 } from "./24-input.ts";
-import { keyBy } from "../../util/obj.util.ts";
 
-let input = input24;
+const input = input24;
 
 const opMap = {
 	"AND": (v1: number, v2: number) => v1 & v2,
@@ -20,15 +20,15 @@ interface Wiring {
 /** Part 1 **/
 
 function solve1() {
-	let [startingValuesLines, wiringLines] = input.split("\n\n").map(g => g.split("\n"));
+	const [startingValuesLines, wiringLines] = input.split("\n\n").map(g => g.split("\n"));
 
 	const wireValues = new Map<string, number>();
 	startingValuesLines.forEach(line => {
-		let [wire, val] = line.split(": ");
+		const [wire, val] = line.split(": ");
 		wireValues.set(wire, Number(val));
 	});
 	const wirings = wiringLines.map(line => {
-		let [w1, op, w2, _, w3] = line.split(" ");
+		const [w1, op, w2, _, w3] = line.split(" ");
 		return { w1, w2, op, w3 };
 	});
 
@@ -108,9 +108,9 @@ function solve1() {
 		invalidWiringPath.forEach(invalidWiringLevel => {
 			invalidWiringLevel.forEach(w => {
 				invalidWiringCounts.set(w, (invalidWiringCounts.get(w) ?? 0) + 1);
-			})
-		})
-	})
+			});
+		});
+	});
 
 	// I give up
 

@@ -1,6 +1,6 @@
-import { measureExecutionTime } from "../../util/exec.util.ts";
+import { measureExecutionTime } from "../../util/exec.util";
+import { addPoints, atPoint, findPoint, type Point, subtractPoints } from "../../util/math.util";
 import { input21 } from "./21-input.ts";
-import { addPoints, atPoint, findPoint, type Point, subtractPoints } from "../../util/math.util.ts";
 
 // const input = input21Ex1;
 const input = input21;
@@ -19,7 +19,7 @@ const dirPad = [
 
 
 function findPathOptions(pad: string[][], start: Point, end: Point): string[] {
-	let { x: dx, y: dy } = subtractPoints(end, start);
+	const { x: dx, y: dy } = subtractPoints(end, start);
 	const results = [];
 
 	if (dx !== 0) {
@@ -72,7 +72,7 @@ function findShortestFinalLen(pathOptions: string[], maxDepth: number, depth = 0
 		let shortestFinalLen: number;
 		for (const sequence of nextSequences) {
 			const sequenceFinalLen = sequence.map(pathOptions =>
-				(depth === maxDepth)
+				depth === maxDepth
 					? Math.min(...pathOptions.map(p => p.length))
 					: findShortestFinalLen(pathOptions, maxDepth, depth),
 			).reduce((tot, len) => tot + len, 0);

@@ -1,5 +1,5 @@
-import { measureExecutionTime } from "../../util/exec.util.ts";
-import { addPoints, type Point, subtractPoints } from "../../util/math.util.ts";
+import { measureExecutionTime } from "../../util/exec.util";
+import { addPoints, type Point, subtractPoints } from "../../util/math.util";
 import { input08 } from "./08-input.ts";
 
 const input = input08;

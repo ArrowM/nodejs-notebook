@@ -1,17 +1,17 @@
-import { INPUT_04, INPUT_04_EX } from "./04-input.ts";
+import { INPUT_04 } from "./04-input.ts";
 
 const input = INPUT_04;
 
 // Part 1
 
-console.time("one")
+console.time("one");
 
 const inputArr = input.split("\n").map(line => line.split(""));
 const height = inputArr.length;
 const width = inputArr[0].length;
 
 function performRemovalStep(inputArr: string[][]) {
-	let output = Array(height).fill(null).map(() => Array(width).fill(null));
+	const output = Array(height).fill(null).map(() => Array(width).fill(null));
 	let numRemoved = 0;
 
 	for (let i = 0; i < height; i++) {
@@ -35,12 +35,13 @@ function performRemovalStep(inputArr: string[][]) {
 			if (adjRolls <= 4) {
 				output[i][j] = "X";
 				numRemoved++;
-			} else {
+			}
+			else {
 				output[i][j] = "@";
 			}
 		}
 	}
-	return {output, numRemoved}
+	return { output, numRemoved };
 }
 
 const result1 = performRemovalStep(inputArr);
@@ -49,12 +50,12 @@ const result1 = performRemovalStep(inputArr);
 // 	console.log(line.join(""));
 // }
 
-console.timeEnd("one")
+console.timeEnd("one");
 console.log("Solution 1:", result1.numRemoved);
 
 // Part 2
 
-console.time("two")
+console.time("two");
 let sol2 = 0;
 
 let result2 = performRemovalStep(inputArr);
@@ -69,5 +70,5 @@ while (result2.numRemoved !== 0) {
 	result2 = performRemovalStep(result2.output);
 }
 
-console.timeEnd("two")
+console.timeEnd("two");
 console.log("Solution 2:", sol2);

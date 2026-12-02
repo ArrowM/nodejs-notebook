@@ -1,4 +1,4 @@
-import { INPUT_07, INPUT_07_EX } from "./07-input.ts";
+import { INPUT_07 } from "./07-input.ts";
 
 const input = INPUT_07;
 

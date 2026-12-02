@@ -1,13 +1,13 @@
-import { INPUT_05, INPUT_05_EX } from "./05-input.ts";
+import { INPUT_05 } from "./05-input.ts";
 
 const input = INPUT_05;
 
 // Part 1
 
-console.time("one")
+console.time("one");
 let sol1 = 0;
 
-let [ranges, ids] = input
+const [ranges, ids] = input
 	.split("\n\n")
 	.map(group => group
 		.split("\n")
@@ -15,7 +15,7 @@ let [ranges, ids] = input
 			.split("-")
 			.map(num => parseInt(num))
 		)
-	)
+	);
 
 for (const id of ids) {
 	for (const range of ranges) {
@@ -26,11 +26,11 @@ for (const id of ids) {
 	}
 }
 
-console.timeEnd("one")
+console.timeEnd("one");
 console.log("Solution 1:", sol1);
 
 
-console.time("two")
+console.time("two");
 
 let sol2 = 0;
 
@@ -63,5 +63,5 @@ for (const range of ranges.filter(Boolean)) {
 	sol2 += range[1] - range[0] + 1;
 }
 
-console.timeEnd("two")
+console.timeEnd("two");
 console.log("Solution 2:", sol2);

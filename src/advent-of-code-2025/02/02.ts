@@ -1,11 +1,11 @@
-import { INPUT_02, INPUT_02_EX } from "./02-input.ts";
+import { INPUT_02 } from "./02-input.ts";
 
 const input = INPUT_02;
 
 // Part 1
 
 
-console.time("one")
+console.time("one");
 let sol1 = 0;
 input
 	.split(",")
@@ -18,13 +18,13 @@ input
 			}
 		}
 	});
-console.timeEnd("one")
+console.timeEnd("one");
 console.log("Solution 1:", sol1);
 
 // Part 2
 
-console.time("two")
-let sol2 = 0
+console.time("two");
+let sol2 = 0;
 input
 	.split(",")
 	.forEach(line => {
@@ -36,5 +36,5 @@ input
 			}
 		}
 	});
-console.timeEnd("two")
+console.timeEnd("two");
 console.log("Solution 2:", sol2);

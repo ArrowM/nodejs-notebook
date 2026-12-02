@@ -1,10 +1,10 @@
-import { INPUT_06, INPUT_06_EX } from "./06-input.ts";
+import { INPUT_06 } from "./06-input.ts";
 
 const input = INPUT_06;
 
 // Part 1
 
-console.time("one")
+console.time("one");
 let sol1 = 0;
 
 const arr1 = input
@@ -12,7 +12,7 @@ const arr1 = input
 	.map(line => line.trim().split(/ +/));
 
 for (let x = 0; x < arr1[0].length; x++) {
-	let fn = arr1[arr1.length - 1][x] === "+"
+	const fn = arr1[arr1.length - 1][x] === "+"
 		? (a: number, b: number) => a + b
 		: (a: number, b: number) => a * b;
 
@@ -25,14 +25,13 @@ for (let x = 0; x < arr1[0].length; x++) {
 	sol1 += problemResult;
 }
 
-console.timeEnd("one")
+console.timeEnd("one");
 console.log("Solution 1:", sol1);
-
 
 
 // Part 2
 
-console.time("two")
+console.time("two");
 
 let sol2 = 0;
 
@@ -57,12 +56,12 @@ for (let x = 0; x < lines[0].length; x++) {
 
 	if (num) {
 		problemResult = problemResult == null ? num : fn(problemResult, num);
-	} else {
+	}
+	else {
 		sol2 += problemResult;
 	}
 }
 sol2 += problemResult; // sum last result
 
-console.timeEnd("two")
+console.timeEnd("two");
 console.log("Solution 2:", sol2);
-

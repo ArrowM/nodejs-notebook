@@ -1,4 +1,4 @@
-import { INPUT_01, INPUT_01_EX } from "./01-input.ts";
+import { INPUT_01 } from "./01-input.ts";
 
 const input = INPUT_01;
 let val: number;

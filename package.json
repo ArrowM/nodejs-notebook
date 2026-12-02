@@ -3,7 +3,6 @@
   "main": "src/index.ts",
   "module": "src/index.ts",
   "scripts": {
-    "setup": "npm ci",
     "lint": "eslint src --fix",
     "watch": "tsx --watch"
   },

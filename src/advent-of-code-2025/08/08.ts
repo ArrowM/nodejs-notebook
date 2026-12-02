@@ -14,7 +14,7 @@ const points = input
 	.split("\n")
 	.map(l => l.split(",").map(n => parseInt(n)));
 
-let connections: { p1: number[], p2: number[], d: number }[] = [];
+const connections: { p1: number[], p2: number[], d: number }[] = [];
 
 for (let i = 0; i < points.length; i++) {
 	for (let j = i + 1; j < points.length; j++) {
@@ -41,7 +41,7 @@ const circuits = [...new Set([...pointToCircuit.values()])];
 const sol1 = circuits
 	.sort((a, b) => b.size - a.size)
 	.slice(0, 3)
-	.reduce((tot, cir) => tot * (cir.size), 1);
+	.reduce((tot, cir) => tot * cir.size, 1);
 
 console.timeEnd("one");
 console.log("Solution 1:", sol1);
